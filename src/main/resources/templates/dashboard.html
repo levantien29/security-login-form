@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Dashboard - Spring Security Demo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #fff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .quick-action-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .quick-action-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .authority-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 0.2rem;
+            display: inline-block;
+        }
+
+        .session-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .api-test-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .response-area {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            min-height: 100px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .welcome-header {
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+    <div class="container">
+        <a class="navbar-brand text-white fw-bold" href="/">
+            <i class="fas fa-shield-alt me-2"></i>Security Demo
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="fas fa-bars text-white"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/dashboard"><i class="fas fa-home me-1"></i>Trang chủ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white active" href="/dashboard"><i class="fas fa-tachometer-alt me-1"></i>Dashboard</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasAnyRole('USER', 'MANAGER','ADMIN')">
+                    <a class="nav-link text-white" href="/profile"><i class="fas fa-user me-1"></i>Profile</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('MANAGER')">
+                    <a class="nav-link text-white" href="/manager/dashboard"><i class="fas fa-users me-1"></i>Manager</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link text-white" href="/admin/panel"><i class="fas fa-cog me-1"></i>Admin</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle me-1"></i>
+                        <span sec:authentication="name" th:text="${username}"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-1"></i>Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post" class="d-inline">
+                                <button type="submit" class="dropdown-item">
+                                    <i class="fas fa-sign-out-alt me-1"></i>Đăng xuất
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main style="padding-top: 100px;">
+    <div class="container">
+        <!-- Welcome Header -->
+        <div class="welcome-header">
+            <h1 class="gradient-text mb-3">
+                <i class="fas fa-tachometer-alt me-3"></i>Dashboard
+            </h1>
+            <h4 class="text-white mb-2">
+                Chào mừng, <span class="text-warning" th:text="${username}">User</span>!
+            </h4>
+            <p class="text-white-50">Bạn đã đăng nhập thành công vào hệ thống</p>
+        </div>
+
+        <!-- User Information -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5 class="text-white mb-3">
+                        <i class="fas fa-user me-2 text-info"></i>Thông tin người dùng
+                    </h5>
+                    <p class="text-white-50 mb-2">
+                        <strong>Username:</strong> <span class="text-white" th:text="${username}"></span>
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <strong>Trạng thái:</strong>
+                        <span class="badge bg-success" th:if="${authenticated}">
+                                <i class="fas fa-check me-1"></i>Đã xác thực
+                            </span>
+                    </p>
+                    <p class="text-white-50 mb-0">
+                        <strong>Session ID:</strong>
+                        <small class="text-warning d-block" th:text="${sessionId}"></small>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5 class="text-white mb-3">
+                        <i class="fas fa-key me-2 text-warning"></i>Quyền truy cập
+                    </h5>
+                    <div th:each="authority : ${authorities}">
+                        <span class="authority-badge" th:text="${authority.authority}">ROLE_USER</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h5 class="text-white mb-3">
+                        <i class="fas fa-clock me-2 text-success"></i>Thời gian
+                    </h5>
+                    <p class="text-white-50 mb-2">
+                        <strong>Đăng nhập lúc:</strong>
+                    </p>
+                    <p class="text-white" id="loginTime"></p>
+                    <p class="text-white-50 mb-0">
+                        <strong>Thời gian hiện tại:</strong>
+                    </p>
+                    <p class="text-white" id="currentTime"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="glass-card">
+            <h3 class="gradient-text mb-4">
+                <i class="fas fa-bolt me-2"></i>Hành động nhanh
+            </h3>
+            <div class="row g-4">
+                <div class="col-md-3" sec:authorize="hasAnyRole('USER', 'MANAGER', 'ADMIN')">
+                    <div class="quick-action-card" onclick="location.href='/profile'">
+                        <i class="fas fa-user-edit fa-3x text-info mb-3"></i>
+                        <h5 class="text-white">Xem Profile</h5>
+                        <p class="text-white-50 small">Quản lý thông tin cá nhân</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3" sec:authorize="hasRole('MANAGER')">
+                    <div class="quick-action-card" onclick="location.href='/manager/dashboard'">
+                        <i class="fas fa-users-cog fa-3x text-success mb-3"></i>
+                        <h5 class="text-white">Manager Panel</h5>
+                        <p class="text-white-50 small">Quản lý nhân viên</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3" sec:authorize="hasRole('ADMIN')">
+                    <div class="quick-action-card" onclick="location.href='/admin/panel'">
+                        <i class="fas fa-tools fa-3x text-danger mb-3"></i>
+                        <h5 class="text-white">Admin Panel</h5>
+                        <p class="text-white-50 small">Quản trị hệ thống</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="quick-action-card" onclick="testAPI()">
+                        <i class="fas fa-code fa-3x text-warning mb-3"></i>
+                        <h5 class="text-white">Test API</h5>
+                        <p class="text-white-50 small">Kiểm tra API endpoints</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Testing Section -->
+        <div class="glass-card">
+            <h3 class="gradient-text mb-4">
+                <i class="fas fa-flask me-2"></i>API Testing
+            </h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-white mb-3">Available Endpoints:</h5>
+                    <div class="btn-group-vertical w-100" role="group">
+                        <button type="button" class="btn btn-glass mb-2" onclick="callAPI('/api/user/info', 'GET')">
+                            <i class="fas fa-info-circle me-2"></i>GET /api/user/info
+                        </button>
+                        <button type="button" class="btn btn-glass mb-2" onclick="callAPI('/api/read/data', 'GET')"
+                                sec:authorize="hasAuthority('READ_DATA')">
+                            <i class="fas fa-book me-2"></i>GET /api/read/data
+                        </button>
+                        <button type="button" class="btn btn-glass mb-2" onclick="callAPI('/api/write/data', 'POST')"
+                                sec:authorize="hasAuthority('WRITE_DATA')">
+                            <i class="fas fa-edit me-2"></i>POST /api/write/data
+                        </button>
+                        <button type="button" class="btn btn-glass mb-2" onclick="callAPI('/api/delete/data/123', 'DELETE')"
+                                sec:authorize="hasAuthority('DELETE_DATA')">
+                            <i class="fas fa-trash me-2"></i>DELETE /api/delete/data/123
+                        </button>
+                        <button type="button" class="btn btn-glass mb-2" onclick="callAPI('/api/health', 'GET')">
+                            <i class="fas fa-heartbeat me-2"></i>GET /api/health
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-white mb-3">API Response:</h5>
+                    <div class="response-area" id="apiResponse">
+                        <span class="text-white-50">Click on an API endpoint to see the response...</span>
+                    </div>
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="clearResponse()">
+                        <i class="fas fa-trash me-1"></i>Clear Response
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Update current time
+    function updateTime() {
+        const now = new Date();
+        document.getElementById('currentTime').textContent = now.toLocaleString('vi-VN');
+    }
+
+    // Set login time and update current time
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginTime = new Date();
+        document.getElementById('loginTime').textContent = loginTime.toLocaleString('vi-VN');
+
+        updateTime();
+        setInterval(updateTime, 1000);
+    });
+
+    // API Testing Functions
+    async function callAPI(endpoint, method) {
+        const responseArea = document.getElementById('apiResponse');
+        responseArea.innerHTML = '<i class="fas fa-spinner fa-spin text-white"></i> Loading...';
+
+        try {
+            let options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            };
+
+            if (method === 'POST') {
+                options.body = JSON.stringify({
+                    message: "Test data from dashboard",
+                    timestamp: new Date().toISOString()
+                });
+            }
+
+            const response = await fetch(endpoint, options);
+            const data = await response.json();
+
+            responseArea.innerHTML = `
+                    <div class="text-success mb-2">
+                        <strong>${method} ${endpoint}</strong> - Status: ${response.status}
+                    </div>
+                    <pre class="text-white">${JSON.stringify(data, null, 2)}</pre>
+                `;
+        } catch (error) {
+            responseArea.innerHTML = `
+                    <div class="text-danger mb-2">
+                        <strong>Error:</strong> ${method} ${endpoint}
+                    </div>
+                    <pre class="text-danger">${error.message}</pre>
+                `;
+        }
+    }
+
+    function clearResponse() {
+        document.getElementById('apiResponse').innerHTML =
+            '<span class="text-white-50">Click on an API endpoint to see the response...</span>';
+    }
+
+    function testAPI() {
+        // Scroll to API testing section
+        document.querySelector('.glass-card:last-child').scrollIntoView({
+            behavior: 'smooth'
+        });
+    }
+
+    // Add some interactive effects
+    document.querySelectorAll('.quick-action-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.05)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(-5px) scale(1)';
+        });
+    });
+
+    // Auto-refresh session info every 30 seconds
+    setInterval(async function() {
+        try {
+            const response = await fetch('/api/user/info');
+            if (response.ok) {
+                console.log('Session still active');
+            } else {
+                console.log('Session may have expired');
+            }
+        } catch (error) {
+            console.log('Error checking session:', error);
+        }
+    }, 30000);
+</script>
+</body>
+</html>

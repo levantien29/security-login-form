@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Hồ sơ người dùng - Spring Security Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .navbar-gradient {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        }
+        .nav-link {
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .nav-link:hover {
+            color: #fefcbf !important;
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        .btn-danger {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-danger:hover {
+            background-color: #b91c1c;
+            transform: translateY(-2px);
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        .tab-active {
+            @apply border-b-2 border-blue-500 text-blue-500 font-semibold;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-gradient shadow-lg">
+</nav>
+
+<div class="container mx-auto mt-8 px-4 flex-grow">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6" th:text="${title}">Hồ sơ</h1>
+
+    <!-- Tabbar -->
+    <div class="bg-white rounded-lg shadow-md">
+        <ul class="flex border-b border-gray-200">
+            <li class="mr-6">
+                <a href="#profile" class="tab-active inline-block py-3 px-6 text-blue-500 font-semibold">Thông tin cá nhân</a>
+            </li>
+            <li class="mr-6">
+                <a href="#roles" class="inline-block py-3 px-6 text-gray-600 hover:text-blue-500">Quyền hạn</a>
+            </li>
+            <li class="mr-6">
+                <a href="#history" class="inline-block py-3 px-6 text-gray-600 hover:text-blue-500">Lịch sử đăng nhập</a>
+            </li>
+        </ul>
+
+        <!-- Tab content -->
+        <div class="p-6 space-y-4">
+            <!-- Thông tin cá nhân -->
+            <div id="profile">
+                <p class="text-gray-600"><strong>Email:</strong> <span th:text="${username}">user@demo.com</span></p>
+                <p class="text-gray-600"><strong>Trạng thái đăng nhập:</strong> <span th:text="${#authentication?.authenticated ? 'Đang đăng nhập' : 'Chưa đăng nhập'}" class="text-green-600 font-semibold"></span></p>
+            </div>
+
+            <!-- Quyền hạn -->
+            <div id="roles" class="hidden">
+                <p class="text-gray-600">
+                    <strong>Quyền:</strong>
+                    <span th:each="authority : ${authorities}" th:text="${authority} + ' '" class="text-gray-700">ROLE_USER</span>
+                </p>
+            </div>
+
+            <!-- Lịch sử đăng nhập -->
+            <div id="history" class="hidden">
+                <p class="text-gray-600">Chưa có dữ liệu lịch sử đăng nhập.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6 flex space-x-4 justify-center">
+        <a href="/dashboard" class="btn-primary bg-blue-500 text-white font-medium py-2 px-4 rounded-lg hover:bg-blue-600">Quay lại Bảng điều khiển</a>
+        <a href="/login" class="btn-danger bg-red-500 text-white font-medium py-2 px-4 rounded-lg hover:bg-red-600">Đăng xuất</a>
+    </div>
+</div>
+
+<footer class="bg-gray-800 text-white text-center py-4 mt-auto">
+    <p>&copy; 2025 Spring Security Demo. All rights reserved.</p>
+</footer>
+
+<!-- Script tab switch -->
+<script>
+    const tabs = document.querySelectorAll('ul.flex li a');
+    const contents = document.querySelectorAll('#profile, #roles, #history');
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Remove active
+            tabs.forEach(t => t.classList.remove('tab-active', 'text-blue-500'));
+            contents.forEach(c => c.classList.add('hidden'));
+
+            // Add active
+            tab.classList.add('tab-active', 'text-blue-500');
+            contents[index].classList.remove('hidden');
+        });
+    });
+</script>
+
+</body>
+</html>

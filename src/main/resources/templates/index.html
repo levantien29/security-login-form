@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Spring Security Demo - Trang chủ</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-icon {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #fff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .demo-accounts {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+    <div class="container">
+        <a class="navbar-brand text-white fw-bold" href="/">
+            <i class="fas fa-shield-alt me-2"></i>Security Demo
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="fas fa-bars text-white"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white active" href="/"><i class="fas fa-home me-1"></i>Trang chủ</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <li class="nav-item" sec:authorize="!isAuthenticated()">
+                    <a class="btn btn-glass me-2" href="/login">
+                        <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="glass-card">
+                    <h1 class="display-4 fw-bold gradient-text mb-4">
+                        <i class="fas fa-shield-alt floating-icon me-3"></i>
+                        Spring Security Demo
+                    </h1>
+                    <p class="lead text-white mb-4" th:text="${message}">
+                        Chào mừng đến với ứng dụng demo Spring Security
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="/login" class="btn btn-glass btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập ngay
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-info-circle me-2"></i>Tìm hiểu thêm
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="stats-card">
+                            <i class="fas fa-users fa-3x text-white mb-3"></i>
+                            <h4 class="text-white">4</h4>
+                            <p class="text-white-50">Demo Users</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="stats-card">
+                            <i class="fas fa-lock fa-3x text-white mb-3"></i>
+                            <h4 class="text-white">100%</h4>
+                            <p class="text-white-50">Bảo mật</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="stats-card">
+                            <i class="fas fa-key fa-3x text-white mb-3"></i>
+                            <h4 class="text-white">3</h4>
+                            <p class="text-white-50">Vai trò</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="stats-card">
+                            <i class="fas fa-shield-check fa-3x text-white mb-3"></i>
+                            <h4 class="text-white">API</h4>
+                            <p class="text-white-50">Bảo vệ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section id="features" class="py-5">
+    <div class="container">
+        <div class="glass-card text-center mb-5">
+            <h2 class="gradient-text mb-4">Tính năng chính</h2>
+            <p class="text-white-50">Khám phá các tính năng bảo mật mạnh mẽ của Spring Security</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-user-shield fa-4x text-white mb-4"></i>
+                    <h4 class="text-white mb-3">Xác thực người dùng</h4>
+                    <p class="text-white-50">Hệ thống xác thực an toàn với mã hóa BCrypt</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-users-cog fa-4x text-white mb-4"></i>
+                    <h4 class="text-white mb-3">Phân quyền linh hoạt</h4>
+                    <p class="text-white-50">Quản lý vai trò và quyền truy cập chi tiết</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-api fa-4x text-white mb-4"></i>
+                    <h4 class="text-white mb-3">API Security</h4>
+                    <p class="text-white-50">Bảo vệ API endpoints với authorities</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Demo Accounts Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="glass-card">
+            <h3 class="gradient-text text-center mb-4">
+                <i class="fas fa-users me-2"></i>Tài khoản demo
+            </h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="demo-accounts">
+                        <h5 class="text-white"><i class="fas fa-user text-info me-2"></i>USER</h5>
+                        <p class="text-white-50 mb-1">Email: user@demo.com</p>
+                        <p class="text-white-50 mb-1">Password: user123</p>
+                        <small class="text-warning">Quyền: READ_DATA</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="demo-accounts">
+                        <h5 class="text-white"><i class="fas fa-user-tie text-success me-2"></i>MANAGER</h5>
+                        <p class="text-white-50 mb-1">Email: manager@demo.com</p>
+                        <p class="text-white-50 mb-1">Password: manager123</p>
+                        <small class="text-warning">Quyền: READ, WRITE</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="demo-accounts">
+                        <h5 class="text-white"><i class="fas fa-user-crown text-danger me-2"></i>ADMIN</h5>
+                        <p class="text-white-50 mb-1">Email: admin@demo.com</p>
+                        <p class="text-white-50 mb-1">Password: admin123</p>
+                        <small class="text-warning">Quyền: Full Access</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="demo-accounts">
+                        <h5 class="text-white"><i class="fas fa-user-clock text-secondary me-2"></i>GUEST</h5>
+                        <p class="text-white-50 mb-1">Email: guest@demo.com</p>
+                        <p class="text-white-50 mb-1">Password: guest123</p>
+                        <small class="text-warning">Quyền: READ_DATA</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

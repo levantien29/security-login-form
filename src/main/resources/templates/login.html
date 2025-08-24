@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Đăng nhập - Spring Security Demo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+
+        .form-control-glass {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 12px 20px;
+        }
+
+        .form-control-glass::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control-glass:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+            color: white;
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-radius: 15px;
+            padding: 12px 30px;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #fff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .alert-glass {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .demo-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .demo-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .social-login {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 15px;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-login:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+<!-- Floating Particles -->
+<div class="floating-particles">
+    <div class="particle" style="left: 10%; width: 20px; height: 20px; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; width: 15px; height: 15px; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; width: 25px; height: 25px; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; width: 18px; height: 18px; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 50%; width: 22px; height: 22px; animation-delay: 8s;"></div>
+    <div class="particle" style="left: 60%; width: 16px; height: 16px; animation-delay: 10s;"></div>
+    <div class="particle" style="left: 70%; width: 30px; height: 30px; animation-delay: 12s;"></div>
+    <div class="particle" style="left: 80%; width: 14px; height: 14px; animation-delay: 14s;"></div>
+    <div class="particle" style="left: 90%; width: 28px; height: 28px; animation-delay: 16s;"></div>
+</div>
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="row">
+                    <!-- Login Form -->
+                    <div class="col-lg-6">
+                        <div class="glass-card">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-shield-alt fa-3x text-white mb-3"></i>
+                                <h2 class="gradient-text">Đăng nhập</h2>
+                                <p class="text-white-50">Truy cập vào hệ thống bảo mật</p>
+                            </div>
+
+                            <!-- Alert Messages -->
+                            <div th:if="${param.error}" class="alert alert-glass alert-danger" role="alert">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <span th:text="${errorMessage}">Sai tài khoản hoặc mật khẩu!</span>
+                            </div>
+
+                            <div th:if="${param.logout}" class="alert alert-glass alert-success" role="alert">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <span th:text="${logoutMessage}">Bạn đã đăng xuất thành công</span>
+                            </div>
+
+                            <div th:if="${param.expired}" class="alert alert-glass alert-warning" role="alert">
+                                <i class="fas fa-clock me-2"></i>
+                                <span th:text="${expiredMessage}">Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại</span>
+                            </div>
+
+                            <!-- Login Form -->
+                            <form th:action="@{/login}" method="post">
+                                <div class="mb-4">
+                                    <label for="email" class="form-label text-white">
+                                        <i class="fas fa-envelope me-2"></i>Email
+                                    </label>
+                                    <input type="email"
+                                           class="form-control form-control-glass"
+                                           id="email"
+                                           name="email"
+                                           placeholder="Nhập email của bạn"
+                                           required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="password" class="form-label text-white">
+                                        <i class="fas fa-lock me-2"></i>Mật khẩu
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="password"
+                                               class="form-control form-control-glass"
+                                               id="password"
+                                               name="password"
+                                               placeholder="Nhập mật khẩu"
+                                               required>
+                                        <button class="btn btn-glass" type="button" onclick="togglePassword()">
+                                            <i class="fas fa-eye" id="toggleIcon"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="remember">
+                                        <label class="form-check-label text-white" for="remember">
+                                            Ghi nhớ đăng nhập
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-glass w-100 mb-3">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập
+                                </button>
+
+                                <div class="text-center">
+                                    <a href="/" class="text-white-50 text-decoration-none">
+                                        <i class="fas fa-arrow-left me-1"></i>Quay lại trang chủ
+                                    </a>
+                                </div>
+                            </form>
+
+                            <!-- Divider -->
+                            <div class="position-relative text-center my-4">
+                                <hr class="text-white-50">
+                                <span class="position-absolute top-50 start-50 translate-middle bg-transparent text-white-50 px-3">
+                                        hoặc
+                                    </span>
+                            </div>
+
+                            <!-- Social Login Buttons -->
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <button class="btn social-login w-100" disabled>
+                                        <i class="fab fa-google me-2"></i>Google
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <button class="btn social-login w-100" disabled>
+                                        <i class="fab fa-github me-2"></i>GitHub
+                                    </button>
+                                </div>
+                            </div>
+                            <small class="text-white-50 d-block text-center mt-2">
+                                <i class="fas fa-info-circle me-1"></i>Social login chỉ là demo
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Demo Accounts -->
+                    <div class="col-lg-6">
+                        <div class="glass-card">
+                            <h3 class="gradient-text text-center mb-4">
+                                <i class="fas fa-users me-2"></i>Tài khoản demo
+                            </h3>
+                            <p class="text-white-50 text-center mb-4">
+                                Click vào tài khoản để tự động điền thông tin
+                            </p>
+
+                            <div class="demo-card" onclick="fillLogin('user@demo.com', 'user123')">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="fas fa-user fa-2x text-info"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h5 class="text-white mb-1">USER</h5>
+                                        <p class="text-white-50 mb-1">user@demo.com</p>
+                                        <small class="text-warning">
+                                            <i class="fas fa-key me-1"></i>Quyền: READ_DATA
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="demo-card" onclick="fillLogin('manager@demo.com', 'manager123')">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="fas fa-user-tie fa-2x text-success"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h5 class="text-white mb-1">MANAGER</h5>
+                                        <p class="text-white-50 mb-1">manager@demo.com</p>
+                                        <small class="text-warning">
+                                            <i class="fas fa-key me-1"></i>Quyền: READ, WRITE
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="demo-card" onclick="fillLogin('admin@demo.com', 'admin123')">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="fas fa-user-shield fa-2x text-danger"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h5 class="text-white mb-1">ADMIN</h5>
+                                        <p class="text-white-50 mb-1">admin@demo.com</p>
+                                        <small class="text-warning">
+                                            <i class="fas fa-key me-1"></i>Quyền: Full Access
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="demo-card" onclick="fillLogin('guest@demo.com', 'guest123')">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="fas fa-user-clock fa-2x text-secondary"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h5 class="text-white mb-1">GUEST</h5>
+                                        <p class="text-white-50 mb-1">guest@demo.com</p>
+                                        <small class="text-warning">
+                                            <i class="fas fa-key me-1"></i>Quyền: READ_DATA
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-glass mt-4" role="alert">
+                                <h6 class="text-white mb-2">
+                                    <i class="fas fa-lightbulb me-2"></i>Hướng dẫn sử dụng:
+                                </h6>
+                                <ul class="text-white-50 mb-0 ps-3">
+                                    <li>Click vào tài khoản để tự động điền</li>
+                                    <li>Hoặc nhập thủ công thông tin đăng nhập</li>
+                                    <li>Mỗi vai trò có quyền truy cập khác nhau</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
